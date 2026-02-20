@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kitabxana Naviqasiyası</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #netice {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #27ae60;
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h3>📚 Kitabın yerini tap</h3>
+        <input type="text" id="kitapAdi" placeholder="Kitabın adını yazın...">
+        <br>
+        <button onclick="axtar()">Axtar</button>
+        <h2 id="netice"></h2>
+    </div>
+
+    <script>
+
+        const kitabxana = new Map();
+        kitabxana.set('Xosrov və Şirin', 'Rəf: A1, Bölmə: Klassiklər');
+        kitabxana.set('Səfillər', 'Rəf: B3, Bölmə: Dünya Ədəbiyyatı');
+        kitabxana.set('Xəmsə', 'Rəf: A1, Bölmə: Klassiklər');
+        kitabxana.set('1984', 'Rəf: C2, Bölmə: Fantastika');
+
+        function axtar() {
+
+            const ad = document.getElementById('kitapAdi').value;
+
+            const yer = kitabxana.get(ad);
+            const neticeElement = document.getElementById('netice');
+
+            if (yer !== undefined) {
+
+                neticeElement.innerHTML = ` ${yer}`;
+                neticeElement.style.color = "#27ae60";
+            } else {
+
+                neticeElement.innerHTML = " Təəssüf, bu kitab bazada yoxdur.";
+                neticeElement.style.color = "#e74c3c";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
